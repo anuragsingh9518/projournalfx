@@ -1,6 +1,7 @@
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
+import { errorHandler, notfoundHandler } from "./middleware/errorHandler";
 
 const app = express();
 
@@ -11,5 +12,8 @@ app.use(helmet());
 app.get("/health" ,(_req,res)=>{
     res.json({status : "ok"})
 })
+
+app.use(notfoundHandler);
+app.use(errorHandler);
 
 export default app;

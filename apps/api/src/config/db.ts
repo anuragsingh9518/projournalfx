@@ -1,9 +1,10 @@
 import mongoose from "mongoose";
 import { env } from "./env";
-import "dotenv/config";
+import { logger } from "../lib/logger";
+
 
 export async function connectDB(): Promise<void> {
   await mongoose.connect(env.MONGO_URL);
-  console.log("connectDB called from:", __filename);
-  console.log("MongoDB connected");
+  logger.info("monodb connected");
+  
 }  
