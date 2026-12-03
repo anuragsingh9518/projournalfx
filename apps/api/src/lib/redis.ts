@@ -1,7 +1,7 @@
 import Redis from "ioredis";
 import { logger } from "./logger";
-import { env } from "node:process";
-import { promises } from "node:dns";
+import { env } from "../config/env";
+
 
 let everConneted = false;
 
@@ -20,7 +20,7 @@ redis.on("ready",()=>{
 redis.on("error",(err)=>{
     logger.error({err},"Redis error")
 });
- export async function connectRedis(): Promise<void> {
+export async function connectRedis(): Promise<void> {
   await redis.connect();
   logger.info("Redis connected");
 }
