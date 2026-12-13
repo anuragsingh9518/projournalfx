@@ -1,6 +1,7 @@
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
+import authRouter from "./modules/auth/auth.routers";
 import { errorHandler, notfoundHandler } from "./middleware/errorHandler";
 
 const app = express();
@@ -12,7 +13,7 @@ app.use(helmet());
 app.get("/health" ,(_req,res)=>{
     res.json({status : "ok"})
 })
-
+app.use("/auth", authRouter);
 app.use(notfoundHandler);
 app.use(errorHandler);
 
