@@ -4,8 +4,6 @@ import { connectDB } from "./config/db";
 import { connectRedis } from "./lib/redis";
 import { logger } from "./lib/logger";
 import "./modules/users/user.model";
-import "./modules/journals/journal.model";
-import "./modules/trades/trade.model";
 async function start() {
   try {
     await connectDB();
